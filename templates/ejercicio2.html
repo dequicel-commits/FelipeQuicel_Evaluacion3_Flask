@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2: Nombres</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="tarjeta">
+        <h2>Ejercicio 2: Nombres</h2>
+
+        <form method="POST">
+            <label>Nombre 1:</label>
+            <input type="text" name="nombre1" required value="{{ nombre1 }}">
+
+            <label>Nombre 2:</label>
+            <input type="text" name="nombre2" required value="{{ nombre2 }}">
+
+            <label>Nombre 3:</label>
+            <input type="text" name="nombre3" required value="{{ nombre3 }}">
+
+            <button type="submit" class="boton-enviar">Enviar</button>
+        </form>
+
+        {% if calculo_realizado %}
+            <div class="resultado">
+                <p>El nombre con mayor cantidad de caracteres es: {{ nombre_mayor }}</p>
+                <p>El nombre tiene: {{ longitud }} caracteres</p>
+            </div>
+        {% endif %}
+
+        <a href="/" class="volver">Volver al Inicio</a>
+    </div>
+</body>
+</html>
